@@ -813,7 +813,15 @@ export abstract class AbstractSqlDialect implements IDialect {
         columns.push(name);
         placeholders.push(this.nextPlaceholder());
         const isNowSentinel = field.default === 'now' || field.default === '__MOSTA_NOW__';
-        const def = isNowSentinel ? this.serializeDate('now') : field.default;
+        // UN DÉFAUT PEUT ÊTRE UNE FONCTION, et c'est la seule façon correcte d'en donner un qui
+        // soit MUTABLE : `default: () => []` rend un tableau NEUF par ligne, là où `default: []`
+        // ferait partager le même objet par toutes. Sans l'appeler ici, c'est la fonction
+        // elle-même qui partait vers le pilote — `JSON.stringify(fn)` rend `undefined`, et sql.js
+        // refusait la ligne avec « tried to bind a value of an unknown type », sans dire laquelle.
+        // Le défaut était donc silencieusement inutilisable pour tout schéma suivant cette
+        // convention (deliberation, training, enroll-engine…).
+        const brut = typeof field.default === 'function' ? (field.default as () => unknown)() : field.default;
+        const def = isNowSentinel ? this.serializeDate('now') : brut;
         values.push(this.serializeValue(def, field));
       }
     }
@@ -989,7 +997,12 @@ export abstract class AbstractSqlDialect implements IDialect {
   // DDL Generation — EntitySchema → CREATE TABLE
   // ============================================================
 
-  protected generateCreateTable(schema: EntitySchema, allSchemas?: EntitySchema[]): string {
+  /**
+   * SQL `CREATE TABLE` pour un schéma, SANS exécution. Public depuis 2.11.0 pour
+   * permettre aux outils (lint, diff, doc) de réutiliser la génération DDL exacte
+   * du dialecte sans connexion. Comportement inchangé (utilisé par initSchema).
+   */
+  public generateCreateTable(schema: EntitySchema, allSchemas?: EntitySchema[]): string {
     const q = (name: string) => this.quoteIdentifier(name);
     const cols: string[] = [`  ${q('id')} ${this.getIdColumnType()} PRIMARY KEY`];
 
@@ -1110,7 +1123,11 @@ export abstract class AbstractSqlDialect implements IDialect {
     return cols;
   }
 
-  protected generateIndexes(schema: EntitySchema): string[] {
+  /**
+   * Statements `CREATE INDEX` d'un schéma, SANS exécution. Public depuis 2.11.0
+   * (cf. {@link generateCreateTable}). Comportement inchangé.
+   */
+  public generateIndexes(schema: EntitySchema): string[] {
     const statements: string[] = [];
     const knownColumns = this.getKnownColumns(schema);
 
