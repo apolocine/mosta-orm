@@ -17,3 +17,12 @@ hjar/
 .firestore-emulator/
 firestore-debug.log
 firestore-export/
+
+# Artefacts locaux d'essai et de présentation (gardés sur le poste, hors dépôt — 19/12/2026)
+.backups/
+data/
+sqlite:/
+test-prefix.db-shm
+test-prefix.db-wal
+assets/demo/*.mp4
+assets/mostajs.dev.Zone.DMZ2.png

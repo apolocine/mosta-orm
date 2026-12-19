@@ -182,7 +182,7 @@ export async function getDialect(config?: ConnectionConfig): Promise<IDialect> {
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
 
-    if (message.includes('Cannot find module') || message.includes('MODULE_NOT_FOUND')) {
+    if (message.includes('Cannot find module') || message.includes('Cannot find package') || message.includes('MODULE_NOT_FOUND')) {
       throw new Error(
         `Dialect "${dialectCfg.label}" requires a driver. Install it:\n  ${dialectCfg.installHint}`
       );
@@ -308,7 +308,7 @@ export async function createIsolatedDialect(
     return dialect;
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
-    if (message.includes('Cannot find module') || message.includes('MODULE_NOT_FOUND')) {
+    if (message.includes('Cannot find module') || message.includes('Cannot find package') || message.includes('MODULE_NOT_FOUND')) {
       throw new Error(
         `Dialect "${dialectCfg.label}" requires a driver. Install it:\n  ${dialectCfg.installHint}`
       );

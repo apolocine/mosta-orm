@@ -117,7 +117,7 @@ class SpannerDialect extends AbstractSqlDialect {
   }
 
   // Spanner requires PRIMARY KEY as a separate clause, not inline
-  protected generateCreateTable(schema: import('../core/types.js').EntitySchema): string {
+  public generateCreateTable(schema: import('../core/types.js').EntitySchema): string {
     const q = (name: string) => this.quoteIdentifier(name);
     const cols: string[] = [`  ${q('id')} ${this.getIdColumnType()} NOT NULL`];
 

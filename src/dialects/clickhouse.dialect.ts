@@ -92,11 +92,11 @@ export class ClickHouseDialect extends AbstractSqlDialect {
   }
 
   // ClickHouse n'a pas d'index « contrainte » SQL classique → pas de CREATE INDEX.
-  protected generateIndexes(): string[] { return []; }
+  public generateIndexes(): string[] { return []; }
 
   // --- DDL : CREATE TABLE … ENGINE = MergeTree() ---
 
-  protected generateCreateTable(schema: EntitySchema): string {
+  public generateCreateTable(schema: EntitySchema): string {
     const q = (n: string) => this.quoteIdentifier(n);
     const cols: string[] = [`  ${q('id')} ${this.getIdColumnType()}`];
 

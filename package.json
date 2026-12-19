@@ -1,6 +1,6 @@
 {
   "name": "@mostajs/orm",
-  "version": "2.10.1",
+  "version": "2.12.1",
   "description": "Hibernate-inspired multi-dialect ORM for Node.js/TypeScript — One API, 19 databases, zero lock-in, runs in the browser/WebContainer via WASM (SQLite & Postgres)",
   "author": "Dr Hamid MADANI <drmdh@msn.com>",
   "license": "AGPL-3.0-or-later",
@@ -28,6 +28,11 @@
       "types": "./dist/validator/index.d.ts",
       "import": "./dist/validator/index.js",
       "default": "./dist/validator/index.js"
+    },
+    "./dialects": {
+      "types": "./dist/dialects/public.d.ts",
+      "import": "./dist/dialects/public.js",
+      "default": "./dist/dialects/public.js"
     }
   },
   "bin": {
@@ -98,7 +103,6 @@
     "@electric-sql/pglite": ">=0.2.0",
     "@google-cloud/firestore": ">=7.0.0",
     "@google-cloud/spanner": ">=7.0.0",
-    "@mostajs/socle": ">=2.0.0",
     "@sap/hana-client": ">=2.0.0",
     "better-sqlite3": ">=9.0.0",
     "cassandra-driver": ">=4.0.0",
@@ -172,7 +176,6 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.2.17",
-    "@mostajs/socle": "^2.0.0",
     "@types/better-sqlite3": "^7.6.0",
     "better-sqlite3": "^12.6.2",
     "duckdb": "^1.4.4",
@@ -185,5 +188,13 @@
   "funding": {
     "type": "github",
     "url": "https://github.com/sponsors/apolocine"
+  },
+  "mostajs": {
+    "niveau": "N0",
+    "nature": "primitif",
+    "reutilisabilite": "universelle",
+    "depend_de": [
+      "@mostajs/config"
+    ]
   }
 }

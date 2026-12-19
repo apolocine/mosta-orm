@@ -90,11 +90,11 @@ export class CassandraDialect extends AbstractSqlDialect {
     return options?.limit ? ` LIMIT ${options.limit}` : '';
   }
   protected buildOrderBy(): string { return ''; }
-  protected generateIndexes(): string[] { return []; }
+  public generateIndexes(): string[] { return []; }
 
   // --- DDL : CREATE TABLE (id PRIMARY KEY ; ni NOT NULL/UNIQUE/FK/DEFAULT) ---
 
-  protected generateCreateTable(schema: EntitySchema): string {
+  public generateCreateTable(schema: EntitySchema): string {
     const q = (n: string) => this.quoteIdentifier(n);
     const cols: string[] = [`  ${q('id')} ${this.getIdColumnType()} PRIMARY KEY`];
     const fkCols = new Set<string>();

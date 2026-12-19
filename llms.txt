@@ -94,7 +94,10 @@ Bolt.new / StackBlitz / Cloudflare Workers où better-sqlite3/pg ne chargent pas
 
 ## API — SIGNATURES
 - getDialect(config?): Promise<IDialect> — singleton, reconnexion idempotente
-- getConfigFromEnv(): ConnectionConfig — lit DB_DIALECT + SGBD_URI (cascade MOSTA_ENV)
+- getConfigFromEnv(): ConnectionConfig — lit DB_DIALECT + SGBD_URI + DB_SCHEMA_STRATEGY (cascade MOSTA_ENV)
+  ATTENTION: DB_SCHEMA_STRATEGY vaut 'none' PAR DÉFAUT → getDialect() NE crée PAS les tables sur une
+  base neuve (« no such table »). Poser DB_SCHEMA_STRATEGY='update' (ou 'create') pour l'auto-DDL, ou
+  passer schemaStrategy explicitement à createIsolatedDialect({dialect,uri,schemaStrategy:'update'}).
 - createConnection(config, schemas?): Promise<IDialect> — connecte + enregistre schémas
 - createIsolatedDialect(config, schemas?): Promise<IDialect> — connexion neuve hors singleton
 - testConnection(config): Promise<{ ok: boolean; error?: string }>
